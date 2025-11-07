@@ -1,0 +1,46 @@
+<div
+  class="inbox-item"
+  [class.inbox-item--read]="isRead"
+  [class.inbox-item--unread]="!isRead"
+  [class.inbox-item--selected]="isSelected"
+  (click)="onRowClick($event)"
+  [title]="request().message"
+>
+  <div class="inbox-item__checkbox">
+    <input
+      type="checkbox"
+      class="inbox-item__checkbox-input"
+      [checked]="isSelected"
+      (change)="onCheckboxChange($event)"
+      (click)="$event.stopPropagation()"
+      [attr.aria-label]="'Select ' + request().senderName"
+    />
+  </div>
+  <div class="inbox-item__icon">
+    <img
+      [src]="getIconPath()"
+      [alt]="request().type"
+      class="inbox-item__icon-img"
+      (error)="onImageError($event)"
+    />
+    <i
+      class="fas inbox-item__icon-fallback"
+      [ngClass]="'fa-' + getFallbackIcon()"
+      [style.display]="showFallback ? 'block' : 'none'"
+      aria-hidden="true"
+    ></i>
+  </div>
+  <div class="inbox-item__content">
+    <div class="inbox-item__header">
+      <span class="inbox-item__sender">{{ request().senderName }}</span>
+      <span class="inbox-item__timestamp">{{ getFormattedTimestamp() }}</span>
+    </div>
+    <div class="inbox-item__meta">
+      <span class="inbox-item__duration">{{ request().syncDuration }}</span>
+    </div>
+    <div class="inbox-item__message">
+      {{ request().message }}
+    </div>
+  </div>
+</div>
+

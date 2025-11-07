@@ -1,0 +1,123 @@
+@use '../../../../shared/styles/mixins' as *;
+
+.inbox-item {
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-lg $spacing-xl;
+  border-bottom: 1px solid $color-border-secondary;
+  transition: background-color $transition-base $transition-ease, box-shadow $transition-base $transition-ease;
+  cursor: pointer;
+  position: relative;
+
+  &:hover {
+    background-color: $color-background-hover;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &--unread {
+    background-color: $color-background-unread;
+    border-left: 3px solid $color-semantic-primary;
+
+    .inbox-item__sender {
+      font-weight: $font-weight-bold;
+    }
+
+    &:hover {
+      background-color: $color-primary-100;
+    }
+  }
+
+  &--read {
+    background-color: transparent;
+
+    .inbox-item__sender {
+      font-weight: $font-weight-normal;
+    }
+
+    &:hover {
+      background-color: $color-background-hover;
+    }
+  }
+
+  &--selected {
+    background-color: $color-background-selected;
+    box-shadow: $shadow-md;
+
+    &.inbox-item--unread {
+      background-color: $color-info-50;
+    }
+  }
+}
+
+.inbox-item__checkbox {
+  flex-shrink: 0;
+  @include flex-center;
+  padding-right: $spacing-sm;
+}
+
+.inbox-item__checkbox-input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: $color-semantic-primary;
+}
+
+.inbox-item__icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  @include flex-center;
+}
+
+.inbox-item__icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.inbox-item__icon-fallback {
+  font-size: 20px;
+  color: $color-text-tertiary;
+}
+
+.inbox-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.inbox-item__header {
+  @include flex-between;
+  margin-bottom: $spacing-xs;
+  gap: $spacing-md;
+}
+
+.inbox-item__sender {
+  @include typography-body;
+  flex-shrink: 0;
+  transition: font-weight $transition-base $transition-ease;
+}
+
+.inbox-item__timestamp {
+  @include typography-body-small;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.inbox-item__meta {
+  margin-bottom: 6px;
+}
+
+.inbox-item__duration {
+  @include typography-caption;
+  color: $color-text-tertiary;
+}
+
+.inbox-item__message {
+  @include typography-body-small;
+  @include truncate-multiline(2);
+  color: $color-text-secondary;
+}
+

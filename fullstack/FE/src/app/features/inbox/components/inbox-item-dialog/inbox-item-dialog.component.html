@@ -1,0 +1,131 @@
+<div class="inbox-item-dialog">
+  <div class="inbox-item-dialog__header">
+    <h3 class="inbox-item-dialog__title">Request Details</h3>
+    <button
+      mat-icon-button
+      class="inbox-item-dialog__close"
+      (click)="close()"
+      matTooltip="Close dialog"
+      matTooltipPosition="left"
+      aria-label="Close dialog"
+      type="button"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="inbox-item-dialog__content">
+    <div class="inbox-item-dialog__header-section">
+      <div class="inbox-item-dialog__icon">
+        <img
+          [src]="getIconPath()"
+          [alt]="request.type"
+          class="inbox-item-dialog__icon-img"
+          (error)="onImageError($event)"
+        />
+        @if (!getIconPath().includes('assets')) {
+          <i
+            class="fas inbox-item-dialog__icon-fallback"
+            [ngClass]="'fa-' + getFallbackIcon()"
+            aria-hidden="true"
+          ></i>
+        }
+      </div>
+      <div class="inbox-item-dialog__meta">
+        <div class="inbox-item-dialog__sender">{{ request.senderName }}</div>
+        <div class="inbox-item-dialog__type">
+          @switch (request.type) {
+            @case ('labReport') {
+              Lab Report
+            }
+            @case ('renewal') {
+              Renewal
+            }
+            @case ('freeText') {
+              Free Text
+            }
+            @default {
+              {{ request.type }}
+            }
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="inbox-item-dialog__details">
+      <div class="inbox-item-dialog__detail-row">
+        <span class="inbox-item-dialog__detail-label">Timestamp:</span>
+        <span class="inbox-item-dialog__detail-value">{{ getFormattedTimestamp() }}</span>
+      </div>
+      <div class="inbox-item-dialog__detail-row">
+        <span class="inbox-item-dialog__detail-label">Sync Duration:</span>
+        <span class="inbox-item-dialog__detail-value">{{ request.syncDuration }}</span>
+      </div>
+      <div class="inbox-item-dialog__detail-row">
+        <span class="inbox-item-dialog__detail-label">Message:</span>
+        <div class="inbox-item-dialog__detail-value inbox-item-dialog__detail-value--message">{{ request.message }}</div>
+      </div>
+    </div>
+
+    @if (request.type === 'renewal' && showReplyForm) {
+      <div class="inbox-item-dialog__reply">
+        <mat-form-field appearance="outline" class="inbox-item-dialog__reply-field">
+          <mat-label>Your Reply</mat-label>
+          <textarea
+            matInput
+            [formControl]="replyControl"
+            placeholder="Enter your reply message..."
+            rows="4"
+          ></textarea>
+        </mat-form-field>
+      </div>
+    }
+  </div>
+
+  <div class="inbox-item-dialog__actions">
+    <button
+      mat-button
+      class="inbox-item-dialog__action inbox-item-dialog__action--read"
+      [class.inbox-item-dialog__action--read-active]="request.isRead"
+      (click)="toggleRead()"
+      type="button"
+    >
+      <i
+        class="fas"
+        [ngClass]="request.isRead ? 'fa-envelope' : 'fa-envelope-open'"
+        aria-hidden="true"
+      ></i>
+      {{ request.isRead ? 'Mark as Unread' : 'Mark as Read' }}
+    </button>
+
+    <div class="inbox-item-dialog__action-group">
+      @if (request.type === 'renewal' && !showReplyForm) {
+        <button
+          mat-button
+          class="inbox-item-dialog__action inbox-item-dialog__action--reply"
+          (click)="openReplyForm()"
+          color="primary"
+          type="button"
+        >
+          <i class="fas fa-reply" aria-hidden="true"></i>
+          Reply
+        </button>
+      }
+      @if (request.type === 'renewal' && showReplyForm) {
+        <button
+          mat-raised-button
+          class="inbox-item-dialog__action inbox-item-dialog__action--send"
+          (click)="sendReply()"
+          color="primary"
+          [disabled]="isSendingReply || !replyControl.value.trim()"
+          type="button"
+        >
+          <i class="fas fa-paper-plane" aria-hidden="true"></i>
+          {{ isSendingReply ? 'Sending...' : 'Send' }}
+        </button>
+      }
+      <button mat-button class="inbox-item-dialog__action inbox-item-dialog__action--close" (click)="close()" type="button">Close</button>
+    </div>
+  </div>
+</div>
+

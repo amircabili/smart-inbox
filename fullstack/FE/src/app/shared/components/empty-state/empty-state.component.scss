@@ -1,0 +1,22 @@
+@use '../../../shared/styles/mixins' as *;
+
+.empty-state {
+  @include flex-center;
+  flex-direction: column;
+  height: 100%;
+  padding: $spacing-4xl $spacing-xl;
+  color: $color-text-tertiary;
+}
+
+.empty-state__icon {
+  font-size: 48px;
+  margin-bottom: $spacing-lg;
+  opacity: 0.5;
+}
+
+.empty-state__message {
+  @include typography-body;
+  margin: 0;
+  color: $color-text-secondary;
+}
+

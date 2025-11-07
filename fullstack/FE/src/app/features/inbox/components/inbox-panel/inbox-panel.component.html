@@ -1,0 +1,86 @@
+<div class="inbox-panel">
+  <div class="inbox-panel__card">
+    <div class="inbox-panel__header">
+      <h2 class="inbox-panel__title">Inbox</h2>
+    </div>
+
+    <div class="inbox-panel__filters">
+      <mat-form-field appearance="outline" class="inbox-panel__search-field">
+        <mat-label>Search</mat-label>
+        <input
+          matInput
+          [ngModel]="searchInput()"
+          (ngModelChange)="searchInput.set($event); onSearchChange()"
+          placeholder="Search by sender or message..."
+          [attr.aria-label]="'Search inbox'"
+        />
+        <mat-icon matPrefix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="inbox-panel__filter-field">
+        <mat-label>Filter by Type</mat-label>
+        <mat-select [ngModel]="filterType()" (ngModelChange)="filterType.set($event)" (selectionChange)="onFilterChange()" [attr.aria-label]="'Filter by type'">
+          @for (option of filterOptions; track option.value) {
+            <mat-option [value]="option.value">{{ option.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (store.hasSelection()) {
+      <div class="inbox-panel__toolbar">
+        <div class="inbox-panel__toolbar-left">
+          <input
+            type="checkbox"
+            class="inbox-panel__checkbox"
+            [checked]="isAllSelected()"
+            (change)="onSelectAll()"
+            [attr.aria-label]="'Select all'"
+          />
+          <span class="inbox-panel__selection-count">{{ store.selectedCount() }} selected</span>
+        </div>
+        <div class="inbox-panel__toolbar-actions">
+          <button mat-button class="inbox-panel__action-btn inbox-panel__action-btn--archive" (click)="onArchiveSelected()" color="warn" type="button">
+            <i class="fas fa-archive" aria-hidden="true"></i>
+            Archive
+          </button>
+          <button mat-button class="inbox-panel__action-btn inbox-panel__action-btn--export" (click)="onExportJson()" type="button">
+            <i class="fas fa-file-code" aria-hidden="true"></i>
+            Export JSON
+          </button>
+          <button mat-button class="inbox-panel__action-btn inbox-panel__action-btn--export" (click)="onExportCsv()" type="button">
+            <i class="fas fa-file-csv" aria-hidden="true"></i>
+            Export CSV
+          </button>
+        </div>
+      </div>
+    }
+
+    <div class="inbox-panel__content">
+      @if (store.loading()) {
+        <div class="inbox-panel__state inbox-panel__state--loading">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      } @else if (store.error()) {
+        <div class="inbox-panel__state inbox-panel__state--error">
+          <p class="inbox-panel__error-message">{{ store.error() }}</p>
+          <button class="btn btn-primary btn-sm" (click)="onRetry()" type="button">Retry</button>
+        </div>
+      } @else {
+        <div class="inbox-panel__list">
+          @for (request of store.filteredRequests(); track request.id) {
+            <app-inbox-item
+              [request]="request"
+              (itemClick)="onItemClick($event)"
+            ></app-inbox-item>
+          } @empty {
+            <app-empty-state></app-empty-state>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
+

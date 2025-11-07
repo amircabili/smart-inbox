@@ -1,0 +1,75 @@
+@use '@angular/material' as mat;
+@use 'app/shared/styles/mixins' as *;
+@use 'app/shared/styles/typography';
+@use 'app/shared/styles/bootstrap-overrides';
+
+@include mat.core();
+
+$theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    use-system-variables: true,
+  ),
+));
+
+@include mat.all-component-themes($theme);
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  @include typography-body;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family-base;
+  background-color: $color-background-tertiary;
+}
+
+html {
+  @include scrollbar;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+.mat-icon {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+
+.mat-mdc-select-panel {
+  background-color: #ffffff !important;
+}
+
+.mat-mdc-option {
+  background-color: #ffffff !important;
+
+  &:hover {
+    background-color: #fff3e0 !important;
+  }
+
+  &.mdc-list-item--selected {
+    background-color: #fff3e0 !important;
+  }
+}
+

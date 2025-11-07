@@ -1,0 +1,251 @@
+@forward './design-tokens';
+@use './design-tokens' as *;
+
+@mixin typography-heading-1 {
+  font-family: $font-family-base;
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-text-primary;
+}
+
+@mixin typography-heading-2 {
+  font-family: $font-family-base;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-normal;
+  color: $color-text-primary;
+}
+
+@mixin typography-heading-3 {
+  font-family: $font-family-base;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-normal;
+  letter-spacing: $letter-spacing-normal;
+  color: $color-text-primary;
+}
+
+@mixin typography-heading-4 {
+  font-family: $font-family-base;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-normal;
+  letter-spacing: $letter-spacing-normal;
+  color: $color-text-primary;
+}
+
+@mixin typography-body-large {
+  font-family: $font-family-base;
+  font-size: $font-size-md;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-relaxed;
+  letter-spacing: $letter-spacing-normal;
+  color: $color-text-primary;
+}
+
+@mixin typography-body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-relaxed;
+  letter-spacing: $letter-spacing-normal;
+  color: $color-text-primary;
+}
+
+@mixin typography-body-small {
+  font-family: $font-family-base;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-normal;
+  letter-spacing: $letter-spacing-normal;
+  color: $color-text-secondary;
+}
+
+@mixin typography-caption {
+  font-family: $font-family-base;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-normal;
+  letter-spacing: $letter-spacing-wide;
+  color: $color-text-tertiary;
+  text-transform: uppercase;
+}
+
+@mixin typography-label {
+  font-family: $font-family-base;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-normal;
+  letter-spacing: $letter-spacing-wide;
+  color: $color-text-secondary;
+  text-transform: uppercase;
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-sm $spacing-lg;
+  border: none;
+  border-radius: $border-radius-md;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-normal;
+  cursor: pointer;
+  transition: all $transition-base $transition-ease;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid $color-border-focus;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: $color-semantic-primary;
+  color: $color-text-inverse;
+
+  &:hover:not(:disabled) {
+    background-color: $color-semantic-primary-hover;
+  }
+
+  &:active:not(:disabled) {
+    background-color: $color-primary-900;
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background-color: transparent;
+  color: $color-semantic-primary;
+  border: 1px solid $color-semantic-primary;
+
+  &:hover:not(:disabled) {
+    background-color: $color-semantic-primary-light;
+  }
+}
+
+@mixin button-ghost {
+  @include button-base;
+  background-color: transparent;
+  color: $color-text-secondary;
+
+  &:hover:not(:disabled) {
+    background-color: $color-background-hover;
+  }
+}
+
+@mixin card {
+  background-color: $color-background-primary;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-md;
+  padding: $spacing-xl;
+}
+
+@mixin card-elevated {
+  @include card;
+  box-shadow: $shadow-lg;
+}
+
+@mixin input-base {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border-primary;
+  border-radius: $border-radius-sm;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background-color: $color-background-primary;
+  transition: border-color $transition-base $transition-ease;
+
+  &:focus {
+    outline: none;
+    border-color: $color-border-focus;
+  }
+
+  &:disabled {
+    background-color: $color-background-tertiary;
+    color: $color-text-disabled;
+    cursor: not-allowed;
+  }
+
+  &::placeholder {
+    color: $color-text-disabled;
+  }
+}
+
+@mixin scrollbar {
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $color-background-tertiary;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $color-neutral-400;
+    border-radius: $border-radius-full;
+
+    &:hover {
+      background: $color-neutral-500;
+    }
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid $color-border-focus;
+  outline-offset: 2px;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin truncate-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+

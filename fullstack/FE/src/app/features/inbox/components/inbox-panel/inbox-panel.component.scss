@@ -1,0 +1,163 @@
+@use '../../../../shared/styles/mixins' as *;
+
+.inbox-panel {
+  @include flex-center;
+  min-height: 100vh;
+  padding: $spacing-xl;
+  background-color: $color-background-tertiary;
+}
+
+.inbox-panel__card {
+  width: 50%;
+  height: 524px;
+  @include card;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.inbox-panel__header {
+  padding: $spacing-lg $spacing-xl;
+  border-bottom: 1px solid $color-border-primary;
+  background-color: $color-background-secondary;
+  flex-shrink: 0;
+}
+
+.inbox-panel__title {
+  @include typography-heading-3;
+  margin: 0;
+}
+
+.inbox-panel__filters {
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1px solid $color-border-primary;
+  background-color: $color-background-secondary;
+  display: flex;
+  gap: $spacing-sm;
+  flex-shrink: 0;
+}
+
+.inbox-panel__search-field {
+  flex: 1;
+}
+
+.inbox-panel__filter-field {
+  width: 140px;
+}
+
+.inbox-panel__toolbar {
+  @include flex-between;
+  padding: $spacing-sm $spacing-lg;
+  background-color: $color-background-selected;
+  border-bottom: 1px solid $color-border-primary;
+  flex-shrink: 0;
+}
+
+.inbox-panel__toolbar-left {
+  @include flex-center;
+  gap: $spacing-sm;
+}
+
+.inbox-panel__checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: $color-semantic-primary;
+}
+
+.inbox-panel__selection-count {
+  @include typography-body-small;
+  font-weight: $font-weight-medium;
+}
+
+.inbox-panel__toolbar-actions {
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.inbox-panel__action-btn {
+  &--archive {
+    color: $color-semantic-error;
+  }
+
+  &--export {
+    color: $color-text-secondary;
+  }
+}
+
+.inbox-panel__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  @include scrollbar;
+}
+
+.inbox-panel__state {
+  @include flex-center;
+  flex-direction: column;
+  height: 100%;
+  padding: $spacing-xl;
+  gap: $spacing-md;
+
+  &--loading {
+    @include flex-center;
+  }
+
+  &--error {
+    @include flex-center;
+    flex-direction: column;
+  }
+}
+
+.inbox-panel__error-message {
+  @include typography-body;
+  color: $color-semantic-error;
+  margin: 0;
+}
+
+.inbox-panel__list {
+  display: flex;
+  flex-direction: column;
+}
+
+:host ::ng-deep {
+  .inbox-panel__search-field,
+  .inbox-panel__filter-field {
+    .mat-mdc-form-field {
+      font-size: $font-size-base;
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+
+    .mat-mdc-text-field-wrapper {
+      padding-bottom: 0;
+    }
+
+    .mat-mdc-form-field-icon-prefix {
+      padding-right: $spacing-sm;
+    }
+
+    .mat-mdc-select {
+      font-size: $font-size-base;
+    }
+  }
+
+  .mat-mdc-select-panel {
+    background-color: $color-background-primary !important;
+  }
+
+  .mat-mdc-option {
+    background-color: $color-background-primary !important;
+
+    &:hover {
+      background-color: $color-background-selected !important;
+    }
+
+    &.mdc-list-item--selected {
+      background-color: $color-background-selected !important;
+    }
+  }
+}
+

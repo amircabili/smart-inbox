@@ -1,0 +1,54 @@
+@use './mixins' as *;
+
+.btn {
+  @include button-base;
+}
+
+.btn-primary {
+  @include button-primary;
+}
+
+.btn-secondary {
+  @include button-secondary;
+}
+
+.text-primary {
+  color: $color-semantic-primary;
+}
+
+.text-danger {
+  color: $color-semantic-error;
+}
+
+.text-success {
+  color: $color-semantic-success;
+}
+
+.text-warning {
+  color: $color-semantic-warning;
+}
+
+.text-info {
+  color: $color-semantic-info;
+}
+
+.spinner-border {
+  @include flex-center;
+  width: 2rem;
+  height: 2rem;
+  border: 0.25em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+

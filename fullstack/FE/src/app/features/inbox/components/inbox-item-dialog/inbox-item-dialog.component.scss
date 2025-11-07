@@ -1,0 +1,186 @@
+@use '../../../../shared/styles/mixins' as *;
+
+.inbox-item-dialog {
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.inbox-item-dialog__header {
+  @include flex-between;
+  padding: $spacing-lg $spacing-xl;
+  border-bottom: 1px solid $color-border-primary;
+  position: relative;
+  overflow: visible;
+}
+
+.inbox-item-dialog__title {
+  @include typography-heading-4;
+  margin: 0;
+}
+
+.inbox-item-dialog__close {
+  position: relative;
+}
+
+:host ::ng-deep {
+  .inbox-item-dialog__close {
+    .mat-mdc-tooltip-panel {
+      max-width: 150px;
+      word-wrap: break-word;
+      white-space: nowrap;
+    }
+  }
+
+  .cdk-overlay-container {
+    .mat-mdc-tooltip-panel {
+      z-index: $z-index-tooltip;
+    }
+  }
+}
+
+.inbox-item-dialog__content {
+  padding: $spacing-xl;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 400px;
+  @include scrollbar;
+}
+
+.inbox-item-dialog__header-section {
+  @include flex-center;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1px solid $color-border-secondary;
+}
+
+.inbox-item-dialog__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  @include flex-center;
+}
+
+.inbox-item-dialog__icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.inbox-item-dialog__icon-fallback {
+  font-size: 24px;
+  color: $color-text-tertiary;
+}
+
+.inbox-item-dialog__meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.inbox-item-dialog__sender {
+  @include typography-body-large;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-xs;
+}
+
+.inbox-item-dialog__type {
+  @include typography-caption;
+  text-transform: capitalize;
+}
+
+.inbox-item-dialog__details {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.inbox-item-dialog__detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.inbox-item-dialog__detail-label {
+  @include typography-label;
+}
+
+.inbox-item-dialog__detail-value {
+  @include typography-body;
+  word-break: break-word;
+
+  &--message {
+    padding: $spacing-md;
+    background-color: $color-background-tertiary;
+    border-radius: $border-radius-sm;
+    line-height: $line-height-relaxed;
+  }
+}
+
+.inbox-item-dialog__reply {
+  margin-top: $spacing-lg;
+  padding-top: $spacing-lg;
+  border-top: 1px solid $color-border-secondary;
+}
+
+.inbox-item-dialog__reply-field {
+  width: 100%;
+}
+
+.inbox-item-dialog__actions {
+  @include flex-between;
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid $color-border-primary;
+  background-color: $color-background-secondary;
+}
+
+.inbox-item-dialog__action {
+  &--read {
+    color: $color-text-secondary;
+
+    &-active {
+      color: $color-text-secondary;
+    }
+
+    &:not(&-active) {
+      color: $color-semantic-primary;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  &--reply {
+    color: $color-semantic-primary;
+  }
+
+  &--send {
+    background-color: $color-semantic-primary;
+    color: $color-text-inverse;
+  }
+
+  &--close {
+    color: $color-text-secondary;
+  }
+
+  i {
+    margin-right: $spacing-xs;
+  }
+}
+
+.inbox-item-dialog__action-group {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+:host ::ng-deep {
+  .inbox-item-dialog__reply-field {
+    .mat-mdc-form-field {
+      width: 100%;
+    }
+
+    .mat-mdc-text-field-wrapper {
+      padding-bottom: 0;
+    }
+  }
+}
+

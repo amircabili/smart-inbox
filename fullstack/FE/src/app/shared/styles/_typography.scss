@@ -1,0 +1,100 @@
+@use './mixins' as *;
+
+h1,
+.h1 {
+  @include typography-heading-1;
+  margin: 0 0 $spacing-lg 0;
+}
+
+h2,
+.h2 {
+  @include typography-heading-2;
+  margin: 0 0 $spacing-md 0;
+}
+
+h3,
+.h3 {
+  @include typography-heading-3;
+  margin: 0 0 $spacing-md 0;
+}
+
+h4,
+.h4 {
+  @include typography-heading-4;
+  margin: 0 0 $spacing-sm 0;
+}
+
+p,
+.body {
+  @include typography-body;
+  margin: 0 0 $spacing-md 0;
+}
+
+.body-large {
+  @include typography-body-large;
+}
+
+.body-small {
+  @include typography-body-small;
+}
+
+.caption {
+  @include typography-caption;
+}
+
+.label {
+  @include typography-label;
+}
+
+.text-primary {
+  color: $color-text-primary;
+}
+
+.text-secondary {
+  color: $color-text-secondary;
+}
+
+.text-tertiary {
+  color: $color-text-tertiary;
+}
+
+.text-disabled {
+  color: $color-text-disabled;
+}
+
+.text-success {
+  color: $color-semantic-success;
+}
+
+.text-warning {
+  color: $color-semantic-warning;
+}
+
+.text-error {
+  color: $color-semantic-error;
+}
+
+.text-info {
+  color: $color-semantic-info;
+}
+
+.font-weight-light {
+  font-weight: $font-weight-light;
+}
+
+.font-weight-normal {
+  font-weight: $font-weight-normal;
+}
+
+.font-weight-medium {
+  font-weight: $font-weight-medium;
+}
+
+.font-weight-semibold {
+  font-weight: $font-weight-semibold;
+}
+
+.font-weight-bold {
+  font-weight: $font-weight-bold;
+}
+
